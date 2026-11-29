@@ -13,7 +13,6 @@ class FixedPointMethod(gnm.NumericalFunction):
             print("Could not find a converging g(x) near the initial guess.")
             return None
 
-        print(f"Auto-selected g(x) = {self.chosen_g}")
         g = gnm.create_function_from_string(self.chosen_g)
 
         self.number_iterations = 0
