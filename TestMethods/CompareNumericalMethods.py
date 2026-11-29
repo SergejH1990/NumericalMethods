@@ -1,7 +1,7 @@
 import time
-import GeneralNumericalMethods as gnm
-from BisectionMethod.BisectionMethod import BisectionMethod
-from FixedPointMethod.FixedPointMethod import FixedPointMethod
+import NumericalMethods.GeneralNumericalMethods as gnm
+from NumericalMethods.BisectionMethod import BisectionMethod
+from NumericalMethods.FixedPointMethod import FixedPointMethod
 
 
 class MethodComparator:

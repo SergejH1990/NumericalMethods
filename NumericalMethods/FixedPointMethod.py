@@ -1,5 +1,4 @@
-import sympy as sp
-import GeneralNumericalMethods as gnm
+from . import GeneralNumericalMethods as gnm
 
 class FixedPointMethod(gnm.NumericalFunction):
     def __init__(self, function_expression, cutoff_precision, initial_guess, max_iterations=1000):

@@ -5,8 +5,8 @@ from PySide6.QtCore import QObject, Slot, Signal, Property
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine
 
-from BisectionMethod.BisectionMethod import BisectionMethod
-from FixedPointMethod.FixedPointMethod import FixedPointMethod
+from NumericalMethods.BisectionMethod import BisectionMethod
+from NumericalMethods.FixedPointMethod import FixedPointMethod
 
 
 class SolverBackend(QObject):

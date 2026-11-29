@@ -1,4 +1,4 @@
-import GeneralNumericalMethods as gnm
+from . import GeneralNumericalMethods as gnm
 
 class BisectionMethod(gnm.NumericalFunction):
     def __init__(self, function_expression, cutoff_precision, left, right):

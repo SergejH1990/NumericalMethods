@@ -9,7 +9,7 @@ ApplicationWindow {
     height: 540
     minimumWidth: 420
     minimumHeight: 400
-    title: "Numerical Methods (QML)"
+    title: "Numerical Methods"
     Material.theme: Material.Dark
     Material.accent: Material.Teal
 
@@ -28,14 +28,14 @@ ApplicationWindow {
             id: funcField
             Layout.fillWidth: true
             placeholderText: "Function f(x)"
-            text: "x**3 - x - 2"
+            text: "cos(x)"
         }
 
         TextField {
             id: precField
             Layout.fillWidth: true
             placeholderText: "Target Precision"
-            text: "0.0001"
+            text: "0.001"
         }
 
         // Dynamic parameter row: shows [a, b] for Bisection, or [x0] for Fixed-Point

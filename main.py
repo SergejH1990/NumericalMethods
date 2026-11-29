@@ -1,6 +1,6 @@
 import sympy as sp
-from BisectionMethod.BisectionMethod import BisectionMethod
-from FixedPointMethod.FixedPointMethod import FixedPointMethod
+from NumericalMethods.BisectionMethod import BisectionMethod
+from NumericalMethods.FixedPointMethod import FixedPointMethod
 
 
 def get_valid_expression(prompt):
