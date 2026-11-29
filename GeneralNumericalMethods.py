@@ -1,11 +1,10 @@
-import numpy as np
+import sympy as sp
 from abc import ABC, abstractmethod
-from sympy import *
 
 def create_function_from_string(expression):
-    def function(x):
-        return eval(expression)
-    return np.frompyfunc(function, 1, 1)
+    x = sp.Symbol("x")
+    equation = sp.sympify(expression)
+    return sp.lambdify(x, equation, modules=['numpy'])
 
 class NumericalFunction(ABC):
     def __init__(self, function_expression, cutoff_precision):

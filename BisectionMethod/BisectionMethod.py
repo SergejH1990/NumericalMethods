@@ -1,18 +1,9 @@
-import sys
-sys.path.insert(0, '../')
-
 import GeneralNumericalMethods as gnm
 
 class BisectionMethod(gnm.NumericalFunction):
     def __init__(self, function_expression, cutoff_precision, left, right):
         super().__init__(function_expression, cutoff_precision)
         self.left = left
-        self.right = right
-    
-    def set_left(self, left):
-        self.left = left
-    
-    def set_right(self, right):
         self.right = right
     
     def calculate_numerical_method(self):
@@ -25,27 +16,20 @@ class BisectionMethod(gnm.NumericalFunction):
 
         # initialize variables
         self.number_iterations = 0
-        mid = None
-        error = 100
-        current_function_value = 0
-        previous_function_value = 0
+        mid = self.left
 
         # Try to find root between the two starting points while error is bigger than the desired precision.
-        while error > self.cutoff_precision:
+        while (self.right - self.left) / 2.0  > self.cutoff_precision:
             mid = (self.left + self.right) / 2
             self.number_iterations += 1
+            function_mid = user_function(mid)
 
-            if user_function(self.left) * user_function(mid) < 0:
-                self.right = mid
-            elif user_function(mid) * user_function(self.right) < 0:
-                self.left = mid
-            else:
+            if function_mid == 0:
                 break
-
-            previous_function_value = current_function_value
-            current_function_value = user_function(mid)
-
-            error = abs(previous_function_value - current_function_value)
+            if user_function(self.left) * function_mid < 0:
+                self.right = mid
+            elif function_mid * user_function(self.right) < 0:
+                self.left = mid
         
         return mid
 
