@@ -32,14 +32,3 @@ class BisectionMethod(gnm.NumericalFunction):
                 self.left = mid
         
         return mid
-
-def main():
-    functionExpression = "x**3 - 1 + tan(x)"
-    bisection = BisectionMethod(functionExpression, 0.001, -1, 2)
-    foundRoot = bisection.calculate_numerical_method()
-
-    if foundRoot != None:
-        print(f"The root of {functionExpression}  is at x = {foundRoot:.5f}. It took {bisection.number_iterations} iterations to find.")
-
-if __name__ == '__main__':
-    main()

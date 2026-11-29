@@ -8,23 +8,22 @@ class FixedPointMethod(gnm.NumericalFunction):
         self.max_iterations = max_iterations
 
     def calculate_numerical_method(self):
-        x = sp.Symbol('x')
-        expr = sp.sympify(self.function_expression)
-        g = sp.lambdify(x, expr, modules=['numpy'])
-        g_prime = sp.lambdify(x, sp.diff(expr, x), modules=['numpy'])
+        self.chosen_g = gnm.generate_fixed_point_function(self.function_expression, self.initial_guess)
+        if self.chosen_g is None:
+            print("Could not find a converging g(x) near the initial guess.")
+            return None
 
-        if abs(g_prime(self.initial_guess)) >= 1:
-            print(f"Warning: |g'({self.initial_guess})| >= 1. Method may diverge.")
+        print(f"Auto-selected g(x) = {self.chosen_g}")
+        g = gnm.create_function_from_string(self.chosen_g)
 
         self.number_iterations = 0
         x_curr = self.initial_guess
 
         for _ in range(self.max_iterations):
-            x_next = g(x_curr)
+            x_next = float(g(x_curr))
             self.number_iterations += 1
 
-            # Catch overflow / divergence early
-            if abs(x_next) > 1e100 or x_next != x_next:  # x_next != x_next checks for NaN
+            if abs(x_next) > 1e100 or x_next != x_next:
                 print("Method diverged.")
                 return None
 
@@ -33,16 +32,5 @@ class FixedPointMethod(gnm.NumericalFunction):
 
             x_curr = x_next
 
-        print("Max iterations reached without converging.")
+        print("Max iterations reached.")
         return None
-
-def main():
-    functionExpression = "sqrt(x + 2)"
-    fixed_point = FixedPointMethod(functionExpression, 0.01, -1)
-    foundRoot = fixed_point.calculate_numerical_method()
-
-    if foundRoot != None:
-        print(f"The root of {functionExpression}  is at x = {foundRoot:.5f}. It took {fixed_point.number_iterations} iterations to find.")
-
-if __name__ == '__main__':
-    main()
